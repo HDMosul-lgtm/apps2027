@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>HDMosul Store • VIP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* ========== القالب الجديد: نيون زجاجي ========== */
+:root {
+  --primary-color: #00e5ff;
+  --secondary-color: #ff2d78;
+  --accent-color: #ffd700;
+  --bg-gradient-start: #070b14;
+  --bg-gradient-end: #101a2e;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(0, 229, 255, 0.28);
+  --text-color: #eaf2ff;
+  --text-muted: #8fa3bf;
+  --btn-radius: 14px;
+  --btn-shadow: 0 8px 28px rgba(0, 229, 255, 0.18);
+  --title-font-family: 'Cairo', sans-serif;
+}
+
+body[data-theme="light"] {
+  --primary-color: #0062cc;
+  --secondary-color: #d81b60;
+  --accent-color: #ff9800;
+  --bg-gradient-start: #eef3fb;
+  --bg-gradient-end: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 98, 204, 0.2);
+  --text-color: #0d1b2a;
+  --text-muted: #5a6b82;
+  --btn-shadow: 0 8px 24px rgba(0, 98, 204, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0,229,255,0.10), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(255,45,120,0.10), transparent 38%),
+    radial-gradient(circle at 50% 50%, rgba(255,215,0,0.04), transparent 55%),
+    linear-gradient(160deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* ========== شاشة البداية ========== */
+#splashScreen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #0a2a4a 0%, #001a33 60%, #000d1a 100%);
+  color: #fff;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#splashScreen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254,189,17,0.25) 0%, rgba(0,82,159,0.15) 40%, transparent 70%);
+  animation: splashPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes splashPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.splash-logo {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 3px solid #febd11;
+  box-shadow: 0 0 40px rgba(254,189,17,0.8), 0 0 80px rgba(0,82,159,0.6);
+  object-fit: cover;
+  animation: splashLogoIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, splashFloat 3s ease-in-out infinite 1s;
+  opacity: 0;
+  transform: scale(0.3) rotate(-30deg);
+}
+@keyframes splashLogoIn { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes splashFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.splash-title {
+  margin-top: 25px;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #febd11, #ffffff, #febd11);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: splashTextIn 1.2s ease forwards 0.4s, splashShine 2.5s linear infinite 1.2s;
+  opacity: 0;
+  transform: translateY(30px);
+  text-align: center;
+  padding: 0 20px;
+}
+@keyframes splashTextIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes splashShine { to { background-position: 200% center; } }
+.splash-sub {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #febd11;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: splashTextIn 1s ease forwards 0.9s;
+}
+.splash-contact {
+  margin-top: 35px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid #febd11;
+  border-radius: 50px;
+  padding: 12px 28px;
+  box-shadow: 0 0 30px rgba(254,189,17,0.35);
+  opacity: 0;
+  animation: splashTextIn 1s ease forwards 1.4s;
+}
+.splash-contact i {
+  font-size: 2rem;
+  color: #29b6f6;
+  filter: drop-shadow(0 0 10px rgba(41,182,246,0.8));
+  animation: splashIconBounce 1.5s ease-in-out infinite;
+}
+@keyframes splashIconBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.08); }
+}
+.splash-contact span {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fff;
+  direction: ltr;
+  letter-spacing: 1px;
+}
+.splash-contact .tg-label {
+  font-size: 0.85rem;
+  color: #febd11;
+  display: block;
+  margin-bottom: 2px;
+}
+.splash-progress {
+  position: absolute;
+  bottom: 40px;
+  width: 70%; max-width: 400px;
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.splash-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #febd11, #00529f);
+  border-radius: 10px;
+  animation: splashProgress 6s linear forwards;
+}
+@keyframes splashProgress { to { width: 100%; } }
+
+/* ========== تكييف شاشة البداية لشاشات التلفزيون ========== */
+@media (min-width: 1280px), (min-height: 720px) and (orientation: landscape) {
+  .splash-glow { width: 900px; height: 900px; }
+  .splash-logo { width: 180px; height: 180px; border-width: 5px; }
+  .splash-title { margin-top: 40px; font-size: 3.4rem; letter-spacing: 4px; padding: 0 60px; line-height: 1.3; }
+  .splash-sub { margin-top: 18px; font-size: 1.6rem; letter-spacing: 3px; }
+  .splash-contact { margin-top: 55px; gap: 25px; padding: 20px 50px; border-width: 3px; border-radius: 60px; }
+  .splash-contact i { font-size: 3rem; }
+  .splash-contact span { font-size: 2rem; }
+  .splash-contact .tg-label { font-size: 1.1rem; margin-bottom: 4px; }
+  .splash-progress { bottom: 70px; width: 60%; max-width: 700px; height: 10px; border-radius: 10px; }
+}
+@media (min-width: 1920px) {
+  .splash-glow { width: 1200px; height: 1200px; }
+  .splash-logo { width: 240px; height: 240px; border-width: 6px; }
+  .splash-title { margin-top: 55px; font-size: 4.5rem; letter-spacing: 6px; padding: 0 80px; }
+  .splash-sub { margin-top: 24px; font-size: 2.1rem; letter-spacing: 4px; }
+  .splash-contact { margin-top: 70px; gap: 30px; padding: 26px 65px; border-width: 4px; border-radius: 80px; }
+  .splash-contact i { font-size: 4rem; }
+  .splash-contact span { font-size: 2.6rem; }
+  .splash-contact .tg-label { font-size: 1.4rem; margin-bottom: 6px; }
+  .splash-progress { bottom: 90px; width: 55%; max-width: 900px; height: 14px; }
+}
+@media (orientation: landscape) and (max-height: 720px) {
+  .splash-logo { width: 120px; height: 120px; }
+  .splash-title { margin-top: 18px; font-size: 2.2rem; letter-spacing: 2px; }
+  .splash-sub { margin-top: 8px; font-size: 1.1rem; }
+  .splash-contact { margin-top: 25px; padding: 10px 30px; }
+  .splash-contact i { font-size: 1.8rem; }
+  .splash-contact span { font-size: 1.3rem; }
+  .splash-progress { bottom: 25px; height: 6px; }
+}
+
+/* إخفاء الملاحظة الأخلاقية */
+#ethicalNotice { display: none !important; }
+
+/* أزرار الثيم */
+.theme-switcher {
+  position: fixed; bottom: 20px; left: 20px; z-index: 9999;
+  display: flex; gap: 8px; background: var(--card-bg); padding: 8px 12px;
+  border-radius: 50px; border: 1px solid var(--card-border);
+  box-shadow: var(--btn-shadow); backdrop-filter: blur(12px);
+}
+.theme-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--text-color); cursor: pointer;
+  transition: transform 0.2s;
+}
+.theme-btn:hover { transform: scale(1.2); border-color: var(--primary-color); }
+.theme-btn[data-theme-name="light"] { background: linear-gradient(145deg, #0062cc, #ff9800); }
+.theme-btn[data-theme-name="dark"] { background: linear-gradient(145deg, #00e5ff, #ff2d78); }
+
+.maintenance-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--bg-gradient-start);
+  z-index: 9998; display: none; align-items: center; justify-content: center;
+  font-size: 12vw; color: var(--primary-color);
+  text-shadow: 0 0 30px var(--secondary-color);
+}
+.main-content { transition: opacity 0.3s; }
+.main-content.hidden { display: none; }
+
+header {
+  text-align: center; padding: 32px 0 22px;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 25px; position: relative;
+}
+header::after {
+  content: ''; position: absolute; bottom: -1px; left: 50%;
+  transform: translateX(-50%); width: 140px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent);
+}
+.logo-container { display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+#storeLogo {
+  width: 70px; border-radius: 50%;
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 0 25px rgba(0,229,255,0.6), 0 0 55px rgba(255,45,120,0.3);
+  transition: transform 0.4s, box-shadow 0.4s; cursor: pointer;
+}
+#storeLogo:hover {
+  transform: scale(1.1) rotate(8deg);
+  box-shadow: 0 0 40px rgba(0,229,255,0.9), 0 0 80px rgba(255,45,120,0.5);
+}
+#storeName {
+  font-size: 2.6rem; font-weight: 900; letter-spacing: 3px; margin: 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  background-size: 200% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: brandShine 4s linear infinite;
+  font-family: var(--title-font-family);
+}
+@keyframes brandShine { to { background-position: 200% center; } }
+.sub-brand {
+  font-size: 13px; letter-spacing: 6px; color: var(--text-muted);
+  font-weight: 800; margin-top: 4px;
+}
+
+.info-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px; padding: 12px 20px; margin: 15px auto;
+  display: flex; gap: 15px; width: 95%; max-width: 900px;
+  box-shadow: var(--btn-shadow); backdrop-filter: blur(14px);
+  align-items: center; justify-content: space-evenly; flex-wrap: wrap;
+}
+#liveClock { color: var(--primary-color); font-weight: 900; font-family: monospace; font-size: 1.2rem; }
+#liveDate {
+  color: var(--text-color); font-weight: 700; font-size: 0.95rem;
+  background: rgba(0,229,255,0.1); padding: 5px 15px; border-radius: 50px;
+  border: 1px solid var(--card-border);
+}
+.dhikr { color: var(--accent-color); font-weight: 800; font-size: 1rem; }
+
+.downloader-mini-container { max-width: 450px; margin: 10px auto 5px; padding: 0 20px; }
+.downloader-mini-box {
+  display: flex; align-items: center; background: var(--card-bg);
+  border: 1.5px solid var(--card-border); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--btn-shadow); height: 50px;
+  backdrop-filter: blur(12px); transition: all 0.3s;
+}
+.downloader-mini-box:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 22px rgba(0,229,255,0.45);
+}
+.downloader-mini-box i { padding: 0 14px; color: var(--primary-color); font-size: 1rem; }
+.downloader-mini-box input {
+  flex: 1; padding: 12px 5px; border: none; outline: none;
+  font-family: 'Cairo', sans-serif; font-size: 0.9rem;
+  background: transparent; color: var(--text-color);
+}
+.downloader-mini-box input::placeholder { color: var(--text-muted); }
+.downloader-mini-box button {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff; border: none; padding: 0 22px; height: 100%;
+  font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.85rem;
+  cursor: pointer; transition: all 0.3s; white-space: nowrap;
+}
+.downloader-mini-box button:hover { filter: brightness(1.15); }
+
+.tabs-container { display: flex; justify-content: center; gap: 15px; margin: 25px auto; padding: 0 20px; }
+.tab-btn {
+  flex: 1; max-width: 220px; background: var(--card-bg);
+  border: 1.5px solid var(--card-border); color: var(--text-color);
+  padding: 13px 20px; border-radius: 14px; cursor: pointer;
+  font-family: 'Cairo'; font-weight: 800; font-size: 1rem;
+  transition: all 0.3s; backdrop-filter: blur(12px);
+  box-shadow: var(--btn-shadow);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 8px 25px rgba(0,229,255,0.4);
+  transform: translateY(-2px);
+}
+.tab-btn:hover:not(.active) { border-color: var(--primary-color); }
+
+.grid {
+  display: grid; gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  padding: 20px; max-width: 1400px; margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 22px; padding: 28px 20px 22px;
+  text-align: center; position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: var(--btn-shadow);
+  backdrop-filter: blur(14px);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer; outline: none;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  opacity: 0.9;
+}
+.card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 0%, rgba(0,229,255,0.14), transparent 65%);
+  opacity: 0; transition: opacity 0.4s; pointer-events: none;
+}
+.card:hover, .card:focus {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--primary-color);
+  box-shadow: 0 20px 50px rgba(0,229,255,0.25), 0 0 30px rgba(255,45,120,0.18);
+}
+.card:hover::after, .card:focus::after { opacity: 1; }
+
+.store-card {
+  border: 1.5px solid var(--accent-color) !important;
+  background: linear-gradient(145deg, var(--card-bg), rgba(255,215,0,0.05)) !important;
+}
+.store-card::before { background: linear-gradient(90deg, var(--accent-color), var(--secondary-color)); }
+
+.app-icon {
+  width: 95px; height: 95px; margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 22px; padding: 10px;
+  border: 1.5px solid var(--card-border);
+  transition: all 0.4s; position: relative; z-index: 2;
+}
+.app-icon::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 24px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  opacity: 0; z-index: -1; transition: opacity 0.3s; filter: blur(10px);
+}
+.card:hover .app-icon::after { opacity: 0.75; }
+.card:hover .app-icon { transform: scale(1.08); border-color: var(--primary-color); }
+.app-icon img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  border-radius: 14px; transition: transform 0.3s;
+}
+.card:hover .app-icon img { transform: scale(1.05); }
+
+.title {
+  font-size: 1.35rem; font-weight: 900;
+  color: var(--text-color); margin-bottom: 8px;
+  position: relative; z-index: 2; letter-spacing: 0.5px;
+}
+.desc {
+  font-size: 0.9rem; color: var(--text-muted);
+  margin-bottom: 16px; min-height: 42px; font-weight: 500;
+  line-height: 1.6; position: relative; z-index: 2;
+}
+
+.luxury-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border: none; color: #fff; padding: 13px 20px;
+  border-radius: 14px; font-weight: 800; cursor: pointer;
+  margin-top: 14px; transition: all 0.3s;
+  font-family: 'Cairo', sans-serif;
+  text-transform: uppercase; letter-spacing: 1px;
+  box-shadow: 0 6px 18px rgba(0,229,255,0.3);
+  position: relative; z-index: 2;
+}
+.luxury-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,229,255,0.5);
+  filter: brightness(1.1);
+}
+.instant-btn {
+  background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(255,45,120,0.4) !important;
+}
+.premiere-btn {
+  background: linear-gradient(135deg, var(--accent-color), var(--secondary-color)) !important;
+  color: #000 !important;
+}
+
+.timer-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  border-radius: 22px;
+  background: rgba(7, 11, 20, 0.96);
+  display: none; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 20px; text-align: center; z-index: 100;
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 45px rgba(0,229,255,0.55);
+  box-sizing: border-box;
+}
+.prayer-msg {
+  font-size: 1.1rem; color: var(--primary-color);
+  font-weight: 800; margin-bottom: 15px; line-height: 1.7;
+}
+.count-down {
+  font-size: 4.5rem; font-weight: 900; color: var(--secondary-color);
+  text-shadow: 0 0 30px var(--secondary-color);
+  animation: countPulse 1s ease-in-out infinite;
+}
+@keyframes countPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+footer {
+  text-align: center; padding: 25px 20px; margin-top: 40px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-muted); position: relative;
+}
+footer::before {
+  content: ''; position: absolute; top: -1px; left: 50%;
+  transform: translateX(-50%); width: 110px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+footer p { margin: 5px 0; font-weight: 700; }
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  z-index: 10000; display: none; align-items: center; justify-content: center;
+}
+.login-box, .admin-panel {
+  background: var(--card-bg); border-radius: 24px; padding: 30px;
+  width: 90%; max-width: 420px;
+  border: 1.5px solid var(--primary-color);
+  box-shadow: 0 25px 60px rgba(0,229,255,0.3);
+  text-align: center; backdrop-filter: blur(20px);
+}
+.admin-panel { max-width: 700px; max-height: 85vh; overflow-y: auto; }
+.login-box h2, .admin-panel h2 {
+  color: var(--primary-color); margin-bottom: 20px;
+  text-shadow: 0 0 15px rgba(0,229,255,0.5);
+}
+input, textarea, select {
+  width: 100%; padding: 13px 18px;
+  border: 1.5px solid var(--card-border);
+  border-radius: 12px; font-size: 1rem; margin-bottom: 14px;
+  font-family: 'Cairo'; background: rgba(255,255,255,0.05);
+  color: var(--text-color); outline: none;
+  transition: border-color 0.3s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--primary-color); }
+.admin-panel textarea { border-radius: 12px; resize: vertical; }
+
+button {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff; border: none; padding: 12px 25px;
+  border-radius: 12px; font-weight: 800; cursor: pointer;
+  font-family: 'Cairo'; margin: 5px; transition: all 0.3s;
+  box-shadow: 0 6px 18px rgba(0,229,255,0.3);
+}
+button:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.close-btn { background: #555 !important; box-shadow: none !important; }
+
+.app-list-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.04); padding: 11px 16px;
+  border-radius: 12px; margin-bottom: 10px;
+  border: 1px solid var(--card-border);
+}
+.app-list-item span { font-weight: bold; color: var(--primary-color); flex: 1; text-align: right; }
+.app-list-actions { display: flex; gap: 5px; }
+.edit-app-btn { background: #28a745 !important; color: white !important; padding: 5px 12px !important; font-size: 0.9rem; margin: 0 !important; }
+.delete-app-btn { background: #dc3545 !important; color: white !important; padding: 5px 12px !important; font-size: 0.9rem; margin: 0 !important; }
+.move-btn { background: #6c757d !important; color: white !important; padding: 5px 8px !important; font-size: 0.9rem; margin: 0 !important; }
+.section-title {
+  color: var(--primary-color); border-bottom: 1.5px solid var(--card-border);
+  padding-bottom: 6px; margin: 22px 0 16px; font-weight: 800;
+}
+.edit-form-container, .settings-form-container {
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px; padding: 20px; margin: 20px 0;
+  border: 1px solid var(--card-border);
+}
+</style>
+</head>
+
+<body data-theme="light">
+
+<!-- شاشة البداية -->
+<div id="splashScreen">
+  <div class="splash-glow"></div>
+  <img class="splash-logo" src="https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png" alt="HDMosul Logo">
+  <div class="splash-title">تطبيقات مجانية عبر HDMosul</div>
+  <div class="splash-sub">🏆 HALA MADRID • VIP EXCLUSIVE 👑</div>
+  <div class="splash-contact">
+    <i class="fab fa-telegram-plane"></i>
+    <div>
+      <span class="tg-label">للتواصل عبر تيليكرام</span>
+      <span>@HDMosul</span>
+    </div>
+  </div>
+  <div class="splash-progress">
+    <div class="splash-progress-bar"></div>
+  </div>
+</div>
+
+<div id="maintenanceOverlay" class="maintenance-overlay" style="display: none;">⚠️</div>
+
+<div id="mainContent" class="main-content">
+
+<header>
+  <div class="logo-container">
+    <img id="storeLogo" src="https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png" alt="لوحة التحكم" onclick="openLoginModal()">
+  </div>
+  <h1 class="brand" id="storeName">HDMosul Store</h1>
+  <div class="sub-brand">🏆 HALA MADRID • VIP EXCLUSIVE 👑</div>
+</header>
+
+<div class="info-pill">
+  <div id="liveClock">9:20:27 PM</div>
+  <div id="liveDate">الجمعة 2026-12-18</div>
+  <div class="dhikr">⚽ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ⚽</div>
+</div>
+
+<div class="downloader-mini-container">
+  <div class="downloader-mini-box">
+    <i class="fas fa-arrow-down"></i>
+    <input type="text" id="downloaderCodeInput" placeholder="كود Downloader" dir="ltr">
+    <button onclick="openDownloaderCode()">فتح</button>
+  </div>
+</div>
+
+<div class="tabs-container">
+  <button class="tab-btn active" onclick="switchTab(event, 'apps-tab')">💎 الكل</button>
+  <button class="tab-btn" onclick="switchTab(event, 'store-tab')">🏆 المتجر</button>
+</div>
+
+<div id="apps-tab" class="tab-content" style="display: block;"><div class="grid" id="appsGrid"></div></div>
+<div id="store-tab" class="tab-content" style="display: none;"><div class="grid" id="storeGrid"></div></div>
+
+<footer>
+  <p id="footerLine1">👑 • PREMIUM STORE • 2026</p>
+  <p id="footerLine2">HD Mosul • HALA MADRID ⚪🟡</p>
+</footer>
+
+</div>
+
+<div class="theme-switcher">
+  <div class="theme-btn" data-theme-name="light" onclick="setTheme('light')" title="نهاري"></div>
+  <div class="theme-btn" data-theme-name="dark" onclick="setTheme('dark')" title="ليلي"></div>
+</div>
+
+<div id="loginModal" class="modal-overlay" style="display: none;">
+  <div class="login-box">
+    <h2><i class="fas fa-lock"></i> لوحة التحكم</h2>
+    <input type="password" id="passwordInput" placeholder="أدخل رمز الدخول" onkeypress="if(event.key==='Enter')checkPassword()">
+    <div><button onclick="checkPassword()">دخول</button><button class="close-btn" onclick="closeLoginModal()">إلغاء</button></div>
+  </div>
+</div>
+
+<div id="adminPanelModal" class="modal-overlay" style="display: none;">
+  <div class="admin-panel">
+    <h2 id="panelTitle"><i class="fas fa-crown"></i> لوحة المالك</h2>
+
+    <div id="storeSettingsSection" style="display: block;">
+      <div class="section-title">⚙️ إعدادات المتجر</div>
+      <div class="settings-form-container">
+        <input type="text" id="settingsStoreName" placeholder="اسم المتجر">
+        <input type="text" id="settingsLogoUrl" placeholder="رابط الشعار">
+        <input type="text" id="settingsBrandName" placeholder="العلامة التجارية (تظهر في وصف التطبيقات)">
+        <input type="text" id="settingsFooter1" placeholder="نص الفوتر - السطر الأول">
+        <input type="text" id="settingsFooter2" placeholder="نص الفوتر - السطر الثاني">
+        <div style="margin-top:10px;"><label style="display:flex; align-items:center; gap:10px;"><input type="checkbox" id="settingsMaintenanceMode"> تفعيل وضع الصيانة (⚠️)</label></div>
+        <button onclick="saveStoreSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+      </div>
+    </div>
+
+    <div id="exportHtmlSection" style="display: block;">
+      <div class="section-title">📤 تصدير HTML</div>
+      <button onclick="exportFullHTML()" style="background: #e67e22; font-size: 1.2rem; padding: 15px 30px;">
+        <i class="fas fa-copy"></i> نسخ كود HTML كامل
+      </button>
+    </div>
+
+    <div id="appListSection" style="display: block;">
+      <div class="section-title">📋 التطبيقات الحالية (اضغط تعديل)</div>
+      <div id="appListContainer" style="max-height: 300px; overflow-y: auto; padding: 5px;"></div>
+    </div>
+
+    <div id="editFormContainer" class="edit-form-container" style="display: none;">
+      <h3><i class="fas fa-pen"></i> تعديل التطبيق</h3>
+      <input type="hidden" id="editAppIndex" value="9">
+      <input type="text" id="editAppName" placeholder="اسم التطبيق">
+      <textarea id="editAppDesc" placeholder="الوصف" rows="2"></textarea>
+      <input type="text" id="editAppLink" placeholder="رابط التحميل">
+      <input type="text" id="editAppIcon" placeholder="رابط الأيقونة">
+      <input type="text" id="editPlayerName" placeholder="اسم المشغل (اختياري)">
+      <input type="text" id="editPlayerLink" placeholder="رابط المشغل (اختياري)">
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button onclick="saveEdit()"><i class="fas fa-save"></i> حفظ التعديلات</button>
+        <button class="close-btn" onclick="cancelEdit()">إلغاء</button>
+      </div>
+    </div>
+
+    <div class="section-title">➕ إضافة تطبيق جديد</div>
+    <div class="add-app-form">
+      <input type="text" id="newAppName" placeholder="اسم التطبيق">
+      <textarea id="newAppDesc" placeholder="الوصف" rows="2"></textarea>
+      <input type="text" id="newAppLink" placeholder="رابط التحميل">
+      <input type="text" id="newAppIcon" placeholder="رابط الأيقونة (اختياري)">
+      <input type="text" id="newPlayerName" placeholder="اسم المشغل (اختياري)">
+      <input type="text" id="newPlayerLink" placeholder="رابط المشغل (اختياري)">
+      <button onclick="addNewApp()"><i class="fas fa-plus-circle"></i> إضافة التطبيق</button>
+    </div>
+
+    <div id="storeListSection" style="display: block;">
+      <div class="section-title">📋 المتاجر الحالية</div>
+      <div id="storeListContainer" style="max-height: 300px; overflow-y: auto; padding: 5px;"></div>
+    </div>
+
+    <div id="editStoreFormContainer" class="edit-form-container" style="display: none;">
+      <h3><i class="fas fa-store-alt"></i> تعديل متجر</h3>
+      <input type="hidden" id="editStoreIndex" value="">
+      <input type="text" id="editStoreName" placeholder="اسم المتجر">
+      <textarea id="editStoreDesc" placeholder="الوصف" rows="2"></textarea>
+      <input type="text" id="editStoreLink" placeholder="رابط المتجر">
+      <input type="text" id="editStoreIcon" placeholder="رابط الأيقونة">
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button onclick="saveStoreEdit()"><i class="fas fa-save"></i> حفظ التعديلات</button>
+        <button class="close-btn" onclick="cancelStoreEdit()">إلغاء</button>
+      </div>
+    </div>
+
+    <div class="section-title">➕ إضافة متجر جديد</div>
+    <div class="add-app-form">
+      <input type="text" id="newStoreName" placeholder="اسم المتجر">
+      <textarea id="newStoreDesc" placeholder="الوصف" rows="2"></textarea>
+      <input type="text" id="newStoreLink" placeholder="رابط المتجر">
+      <input type="text" id="newStoreIcon" placeholder="رابط الأيقونة (اختياري)">
+      <button onclick="addNewStore()"><i class="fas fa-plus-circle"></i> إضافة متجر</button>
+    </div>
+
+    <div style="margin-top: 20px;"><button class="close-btn" onclick="closeAdminPanel()">إغلاق</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var OWNER_PASSWORD = "2001820";
+var currentUserRole = null;
+
+function extractImageUrl(input) {
+if (!input) return '';
+var match = input.match(/src\s*=\s*["']([^"']+)["']/i);
+if (match && match[1]) return match[1];
+if (/^(https?:)?\/\//i.test(input)) return input;
+return input;
+}
+
+var DEFAULT_APPS = [
+    {"name":"دراما لايف شاشات","desc":"نسخة. مميزة جدآ تدعم جميع شبكات كود تفعيل 232425","link":"https://drive.google.com/file/d/1spWZcv7uk2BGr6Eb0oABUhPMel-iERKK/view?usp=drivesdk","icon":"https://i.ibb.co/pvr7cS99/images-37.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"العراق TV 1 محدث","desc":"قنوات رياضية وبث مباشر لجميع الشبكات • HDMosul🚀 نسخة جدبدة","link":"https://github.com/HDMosul-lgtm/APK/raw/refs/heads/main/aaaaaa%20(1).apk","icon":"https://i.ibb.co/6RWtGZWy/1-iraq-tv-1.png","playerName":"","playerLink":""},
+    {"name":"أوسكار تيفي Oscar TV محدث","desc":"سينمانا جميع شبكات نسخة جميلة جدا • HDMosul🚀","link":"http://aftv.news/1360734","icon":"https://i.ibb.co/67PXtwDB/Oscar-TV.webp","playerName":"تحميل المشغل","playerLink":"https://github.com/Oscar-TV/apk/releases/latest/download/TDM.apk"},
+    {"name":"جنرال تيفي محدث","desc":"متنوع رياضة سينمانا • كود التفعيل: 000 • HDMosul🚀","link":"https://pub-439973995364482f9b3ca2c6761a8711.r2.dev/tv-box/GENRAL_BOX.apk","icon":"https://i.ibb.co/1YpKnY1f/general-tv-pro.webp","playerName":"موقع ثاني لتحميل","playerLink":"https://genraltv.bio.link/"},
+    {"name":"برايم تيفي نسخة جديدة","desc":"كود تفعيل 2026","link":"https://go.aftvnews.com/5168798","icon":"https://i.ibb.co/3mkVPzDq/Screenshot-20260715-120855.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"واحد بغداد TV","desc":"اكواد تفعيل B1 B2 B3 B4 B5","link":"http://aftv.news/3667884","icon":"https://i.ibb.co/C51MvJRB/IMG-20260422-144652-368-edit-112663194689209.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"Cinemana CBOX 4k جديد","desc":"نسخة شاشات وتيفي بوكس • شبكة ايرثلنك حصراً • HDMosul🚀","link":"https://github.com/iraqapps/tvapps/raw/refs/heads/main/apps/Cinemana_Leanback_v4.5.9.apk","icon":"https://i.ibb.co/FbhWbvrc/cinemana.png","playerName":"","playerLink":""},
+    {"name":"Cinema Box Android TV","desc":"تطبيق جديد","link":"https://github.com/iraqapps/tvapps/raw/refs/heads/main/apps/Cinema%20Box%20Android%20TV_4.2.20_apks.apk","icon":"https://i.ibb.co/tMPBMMy3/Cinema-Box-Android-TV-icon.png","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"يوتيوب الرسمي خفيفة لشاشات","desc":"نسخة. من تطويري للجميع شاشات والتيفي بوكس HDMosul🚀","link":"https://apk.e-droid.net/apk_t/app4034192_2251.apk?v=4","icon":"https://i.ibb.co/yBMtv4GY/Picsart-26-05-13-00-03-19-172.png","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"القرآن الكريم شاشات تلفزيون","desc":"لشاشات تلفزيون فقط HDMosul","link":"https://apk.e-droid.net/apk/app4035653-06dbgv.apk?v=2","icon":"https://i.ibb.co/V08ghTRR/IMG-20260513-232634-473.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"يوتيوب الشاشات","desc":"بدون إعلانات • يحدث تلقائي • لجميع الشاشات • HDMosul🚀","link":"https://github.com/yuliskov/SmartTubeNext/releases/download/latest/smarttube_stable.apk","icon":"https://cdn-icons-png.flaticon.com/512/1384/1384060.png"}
+];
+
+var DEFAULT_STORE = [
+    {"name":"مكتبة التطبيقات PRO","desc":"HDMosul🚀 • المتجر المتكامل من Android_AppsX يعمل بشكل صفحة وايب","link":"https://iraqapps.github.io/tvapps/","icon":"https://i.ibb.co/Tqd3QMfz/IMG-20260422-175208-052.jpg"},
+    {"name":"مكتبة التطبيقات Lite","desc":"HDMosul🚀 • Lite تطبيقات منوعة يعمل بشكل صفحة وايب","link":"https://401740.hala-web.com/","icon":"https://i.ibb.co/tMgcg6tc/file-00000000e70c7243a5ef35f19d97eabc.png"},
+    {"name":"Android TV متجر","desc":"متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀 •","link":"https://tv.aptoide.com/howtoinstall.html","icon":"https://i.ibb.co/PvT20Ryk/aptoide-tv-icon.webp"},
+    {"name":"AuroraStore","desc":"متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀 •","link":"https://auroraoss.com/downloads/AuroraStore/Latest/latest.apk","icon":"https://i.ibb.co/hRBZsrch/aurora-store.webp"},
+    {"name":"متجر إيموتن","desc":"متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات HDMosul🚀 •","link":"https://d.apkpure.net/b/APK/com.overseas.store.appstore?version=latest","icon":"https://i.ibb.co/GfvKFPvh/emotn-store.webp"},
+    {"name":"مباريات اليوم اضغط","desc":"يمكنك معرفة مباريات اليوم بشكل تلقائيا HDMosul🚀","link":"https://jdwel.com/today/","icon":"https://i.ibb.co/9mt5JVRP/1776878144246-edit-129489298127946.png"},
+    {"name":"الدعم الفني","desc":"يمكنك ابلاغ عن طريق الايميل\npqkbgfcn688@gmail.com","link":"https://mail.google.com/mail/?view=cm&fs=1&to=pqkbgfcn688@gmail.com&su=%D8%A7%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20HDMosul%20store&body=%D8%A7%D9%83%D8%AA%D8%A8%20%D9%85%D8%A7%20%D9%87%D9%8A%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%D9%87%D8%A7%D8%8C%20%D8%A7%D9%83%D8%AA%D8%A8%D9%87%D8%A7%20%D9%87%D9%86%D8%A7%20%D9%88%D8%B3%D9%8A%D8%AA%D9%85%20%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%AA%D9%87%D8%A7","icon":"https://i.ibb.co/Q3kRJr0y/IMG-20260422-183846-311.jpg"}
+];
+
+var appsList = [], storeList = [];
+var storeSettings = {"name":"HDMosul Store","logoUrl":"https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png","maintenanceMode":false,"brandName":"HDMosul🚀","footer1":"👑 • PREMIUM STORE • 2026","footer2":"HD Mosul • HALA MADRID ⚪🟡"};
+var currentEditIndex = null;
+var currentStoreEditIndex = null;
+
+function loadSettings() { var s = localStorage.getItem('hdmosul_settings'); if (s) storeSettings = JSON.parse(s); applySettings(); }
+function saveSettings() { localStorage.setItem('hdmosul_settings', JSON.stringify(storeSettings)); applySettings(); }
+function applySettings() {
+document.getElementById('storeName').textContent = storeSettings.name;
+document.getElementById('storeLogo').src = storeSettings.logoUrl;
+document.getElementById('footerLine1').textContent = storeSettings.footer1;
+document.getElementById('footerLine2').textContent = storeSettings.footer2;
+applyMaintenanceMode();
+}
+function applyMaintenanceMode() {
+var ov = document.getElementById('maintenanceOverlay'), mc = document.getElementById('mainContent');
+if (storeSettings.maintenanceMode) { ov.style.display = 'flex'; mc.classList.add('hidden'); }
+else { ov.style.display = 'none'; mc.classList.remove('hidden'); }
+}
+function loadData() {
+try { appsList = JSON.parse(localStorage.getItem('hdmosul_apps')) || DEFAULT_APPS.map(function(a){ return JSON.parse(JSON.stringify(a)); }); } catch(e){ appsList = DEFAULT_APPS.map(function(a){ return JSON.parse(JSON.stringify(a)); }); }
+try { storeList = JSON.parse(localStorage.getItem('hdmosul_store')) || DEFAULT_STORE.map(function(s){ return JSON.parse(JSON.stringify(s)); }); } catch(e){ storeList = DEFAULT_STORE.map(function(s){ return JSON.parse(JSON.stringify(s)); }); }
+}
+function saveData() {
+localStorage.setItem('hdmosul_apps', JSON.stringify(appsList));
+localStorage.setItem('hdmosul_store', JSON.stringify(storeList));
+renderAllApps(); renderStoreApps(); refreshAppListInPanel(); refreshStoreListInPanel();
+}
+
+function setTheme(themeName) {
+    document.body.setAttribute('data-theme', themeName);
+    localStorage.setItem('hdmosul_theme', themeName);
+}
+function loadTheme() {
+    var saved = localStorage.getItem('hdmosul_theme') || 'light';
+    setTheme(saved);
+}
+
+function createAppCard(app, isStore) {
+var card = document.createElement('div'); card.className = 'card' + (isStore ? ' store-card' : ''); card.tabIndex = 0;
+if (app.isSupport) card.onclick = function(){ window.location.href = app.link; };
+else {
+card.onclick = function(){ openLink(card, app.link); };
+card.onkeypress = function(e){ if (e.key === 'Enter') openLink(card, app.link); };
+var ov = document.createElement('div'); ov.className = 'timer-overlay';
+ov.innerHTML = '<div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div>';
+card.appendChild(ov);
+}
+var iconDiv = document.createElement('div'); iconDiv.className = 'app-icon';
+var img = document.createElement('img');
+var iconSrc = extractImageUrl(app.icon) || 'https://via.placeholder.com/100/00529f/ffffff?text=APP';
+img.src = iconSrc;
+img.alt = app.name;
+img.onerror = function(){ this.src = 'https://via.placeholder.com/100/00529f/ffffff?text=APP'; };
+iconDiv.appendChild(img); card.appendChild(iconDiv);
+var title = document.createElement('div'); title.className = 'title'; title.textContent = app.name; card.appendChild(title);
+var desc = document.createElement('div'); desc.className = 'desc';
+var descText = app.desc; if (!app.isSupport) descText = descText.replace(/HDMosul/g, storeSettings.brandName);
+desc.innerHTML = descText; card.appendChild(desc);
+if (!app.isSupport) {
+if (app.playerName && app.playerLink) {
+var bc = document.createElement('div'); bc.style.cssText = 'display: flex; gap: 10px; position: relative; z-index: 10;';
+var b1 = document.createElement('button'); b1.className = 'luxury-btn'; b1.style.cssText = 'flex:1; pointer-events: none;'; b1.textContent = 'تحميل التطبيق';
+var b2 = document.createElement('button'); b2.className = 'luxury-btn instant-btn'; b2.style.cssText = 'flex:1; pointer-events: auto;'; b2.textContent = app.playerName;
+b2.onclick = function(e){ e.stopPropagation(); e.preventDefault(); window.location.href = app.playerLink; };
+bc.appendChild(b1); bc.appendChild(b2); card.appendChild(bc);
+} else {
+var btn = document.createElement('button'); btn.className = 'luxury-btn' + (app.isPremiere ? ' premiere-btn' : ''); btn.style.pointerEvents = 'none';
+btn.textContent = app.isPremiere ? '🏆 تحميل PREMIERE 🏆' : 'تحميل'; card.appendChild(btn);
+}
+}
+return card;
+}
+function renderAllApps() { var g = document.getElementById('appsGrid'); g.innerHTML = ''; for (var i=0; i<appsList.length; i++) g.appendChild(createAppCard(appsList[i], false)); }
+function renderStoreApps() { var g = document.getElementById('storeGrid'); g.innerHTML = ''; for (var i=0; i<storeList.length; i++) g.appendChild(createAppCard(storeList[i], true)); }
+
+function refreshAppListInPanel() {
+var container = document.getElementById('appListContainer'); if (!container) return;
+container.innerHTML = '';
+for (var i=0; i<appsList.length; i++) {
+(function(idx){
+var app = appsList[idx];
+var div = document.createElement('div'); div.className = 'app-list-item';
+div.innerHTML = '<span>' + app.name + '</span>';
+var actions = document.createElement('div'); actions.className = 'app-list-actions';
+var editBtn = document.createElement('button'); editBtn.className = 'edit-app-btn'; editBtn.innerHTML = '<i class="fas fa-edit"></i> تعديل';
+editBtn.onclick = function(){ startEdit(idx); };
+var delBtn = document.createElement('button'); delBtn.className = 'delete-app-btn'; delBtn.innerHTML = '<i class="fas fa-trash"></i> حذف';
+delBtn.onclick = function(){ if (confirm('حذف "' + app.name + '"؟')) { appsList.splice(idx, 1); saveData(); } };
+var upBtn = document.createElement('button'); upBtn.className = 'move-btn'; upBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+upBtn.onclick = function(){ if (idx > 0) { [appsList[idx-1], appsList[idx]] = [appsList[idx], appsList[idx-1]]; saveData(); } };
+var downBtn = document.createElement('button'); downBtn.className = 'move-btn'; downBtn.innerHTML = '<i class="fas fa-arrow-down"></i>';
+downBtn.onclick = function(){ if (idx < appsList.length-1) { [appsList[idx], appsList[idx+1]] = [appsList[idx+1], appsList[idx]]; saveData(); } };
+actions.appendChild(upBtn); actions.appendChild(downBtn); actions.appendChild(editBtn); actions.appendChild(delBtn); div.appendChild(actions);
+container.appendChild(div);
+})(i);
+}
+}
+
+function refreshStoreListInPanel() {
+var container = document.getElementById('storeListContainer'); if (!container) return;
+container.innerHTML = '';
+for (var i=0; i<storeList.length; i++) {
+(function(idx){
+var store = storeList[idx];
+var div = document.createElement('div'); div.className = 'app-list-item';
+div.innerHTML = '<span>' + store.name + '</span>';
+var actions = document.createElement('div'); actions.className = 'app-list-actions';
+var editBtn = document.createElement('button'); editBtn.className = 'edit-app-btn'; editBtn.innerHTML = '<i class="fas fa-edit"></i> تعديل';
+editBtn.onclick = function(){ startEditStore(idx); };
+var delBtn = document.createElement('button'); delBtn.className = 'delete-app-btn'; delBtn.innerHTML = '<i class="fas fa-trash"></i> حذف';
+delBtn.onclick = function(){ if (confirm('حذف متجر "' + store.name + '"؟')) { storeList.splice(idx, 1); saveData(); } };
+actions.appendChild(editBtn); actions.appendChild(delBtn); div.appendChild(actions);
+container.appendChild(div);
+})(i);
+}
+}
+
+function startEditStore(index) {
+currentStoreEditIndex = index;
+var store = storeList[index];
+document.getElementById('editStoreIndex').value = index;
+document.getElementById('editStoreName').value = store.name || '';
+document.getElementById('editStoreDesc').value = store.desc || '';
+document.getElementById('editStoreLink').value = store.link || '';
+document.getElementById('editStoreIcon').value = store.icon || '';
+document.getElementById('editStoreFormContainer').style.display = 'block';
+}
+function saveStoreEdit() {
+var index = parseInt(document.getElementById('editStoreIndex').value);
+var updated = {
+name: document.getElementById('editStoreName').value.trim(),
+desc: document.getElementById('editStoreDesc').value.trim(),
+link: document.getElementById('editStoreLink').value.trim(),
+icon: document.getElementById('editStoreIcon').value.trim()
+};
+if (!updated.name || !updated.link) return alert('الاسم والرابط مطلوبان');
+var original = storeList[index];
+for (var k in updated) original[k] = updated[k];
+saveData(); cancelStoreEdit(); alert('✅ تم تحديث متجر "' + updated.name + '"');
+}
+function cancelStoreEdit() { document.getElementById('editStoreFormContainer').style.display = 'none'; currentStoreEditIndex = null; }
+function addNewStore() {
+var name = document.getElementById('newStoreName').value.trim(), desc = document.getElementById('newStoreDesc').value.trim();
+var link = document.getElementById('newStoreLink').value.trim(), icon = document.getElementById('newStoreIcon').value.trim();
+if (!name || !link) return alert('الاسم والرابط مطلوبان');
+var newStore = { name: name, desc: desc || 'متجر جديد', link: link, icon: icon || 'https://cdn-icons-png.flaticon.com/512/2232/2232688.png' };
+storeList.push(newStore); saveData();
+['newStoreName','newStoreDesc','newStoreLink','newStoreIcon'].forEach(function(id){ document.getElementById(id).value = ''; });
+alert('✅ تمت إضافة متجر "' + name + '"');
+}
+
+function startEdit(index) {
+currentEditIndex = index;
+var app = appsList[index];
+document.getElementById('editAppIndex').value = index;
+document.getElementById('editAppName').value = app.name || '';
+document.getElementById('editAppDesc').value = app.desc || '';
+document.getElementById('editAppLink').value = app.link || '';
+document.getElementById('editAppIcon').value = app.icon || '';
+document.getElementById('editPlayerName').value = app.playerName || '';
+document.getElementById('editPlayerLink').value = app.playerLink || '';
+document.getElementById('editFormContainer').style.display = 'block';
+}
+function saveEdit() {
+var index = parseInt(document.getElementById('editAppIndex').value);
+var updated = {
+name: document.getElementById('editAppName').value.trim(),
+desc: document.getElementById('editAppDesc').value.trim(),
+link: document.getElementById('editAppLink').value.trim(),
+icon: document.getElementById('editAppIcon').value.trim(),
+playerName: document.getElementById('editPlayerName').value.trim(),
+playerLink: document.getElementById('editPlayerLink').value.trim()
+};
+if (!updated.name || !updated.link) return alert('الاسم والرابط مطلوبان');
+var original = appsList[index];
+for (var k in updated) original[k] = updated[k];
+saveData(); cancelEdit(); alert('✅ تم تحديث "' + updated.name + '"');
+}
+function cancelEdit() { document.getElementById('editFormContainer').style.display = 'none'; currentEditIndex = null; }
+function addNewApp() {
+var name = document.getElementById('newAppName').value.trim(), desc = document.getElementById('newAppDesc').value.trim();
+var link = document.getElementById('newAppLink').value.trim(), icon = document.getElementById('newAppIcon').value.trim();
+var pn = document.getElementById('newPlayerName').value.trim(), pl = document.getElementById('newPlayerLink').value.trim();
+if (!name || !link) return alert('الاسم والرابط مطلوبان');
+var newApp = { name: name, desc: desc || 'تطبيق جديد', link: link, icon: icon || 'https://cdn-icons-png.flaticon.com/512/1828/1828961.png', addedBy: 'owner', playerName: pn, playerLink: pl };
+appsList.push(newApp); saveData();
+['newAppName','newAppDesc','newAppLink','newAppIcon','newPlayerName','newPlayerLink'].forEach(function(id){ document.getElementById(id).value = ''; });
+alert('✅ تمت إضافة "' + name + '"');
+}
+function exportFullHTML() {
+var html = document.documentElement.outerHTML;
+var appsStr = JSON.stringify(appsList, null, 4);
+var storeStr = JSON.stringify(storeList, null, 4);
+var settingsStr = JSON.stringify(storeSettings, null, 4);
+html = html.replace(/(var DEFAULT_APPS = )\[[\s\S]*?\];/, '$1' + appsStr + ';');
+html = html.replace(/(var DEFAULT_STORE = )\[[\s\S]*?\];/, '$1' + storeStr + ';');
+html = html.replace(/(var storeSettings = )\{[\s\S]*?\};/, '$1' + settingsStr + ';');
+html = html.replace(/(id="maintenanceOverlay"[^>]*style=")[^"]*"/, '$1display: none;"');
+html = html.replace(/(id="loginModal"[^>]*style=")[^"]*"/, '$1display: none;"');
+html = html.replace(/(id="adminPanelModal"[^>]*style=")[^"]*"/, '$1display: none;"');
+html = html.replace(/(id="mainContent"[^>]*class="[^"]*)(hidden)?/, function(m, g1, g2){ return g1 + (g2 ? '' : ''); });
+html = html.replace(/(id="mainContent"[^>]*style=")[^"]*"/, '$1display: block;"');
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(html).then(function(){ alert('✅ تم نسخ كود HTML إلى الحافظة'); }).catch(function(){ prompt('انسخ الكود يدوياً:', html); });
+} else {
+prompt('انسخ الكود يدوياً:', html);
+}
+}
+function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; document.getElementById('passwordInput').focus(); }
+function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+function checkPassword() {
+var pass = document.getElementById('passwordInput').value;
+if (pass === OWNER_PASSWORD) { currentUserRole = 'owner'; closeLoginModal(); openAdminPanel(); }
+else alert('❌ رمز غير صحيح');
+}
+function openAdminPanel() {
+var title = document.getElementById('panelTitle');
+var sSec = document.getElementById('storeSettingsSection'), eSec = document.getElementById('exportHtmlSection');
+var lSec = document.getElementById('appListSection');
+if (currentUserRole === 'owner') {
+title.innerHTML = '<i class="fas fa-crown"></i> لوحة المالك';
+sSec.style.display = 'block'; eSec.style.display = 'block'; lSec.style.display = 'block';
+document.getElementById('settingsStoreName').value = storeSettings.name;
+document.getElementById('settingsLogoUrl').value = storeSettings.logoUrl;
+document.getElementById('settingsBrandName').value = storeSettings.brandName;
+document.getElementById('settingsFooter1').value = storeSettings.footer1;
+document.getElementById('settingsFooter2').value = storeSettings.footer2;
+document.getElementById('settingsMaintenanceMode').checked = storeSettings.maintenanceMode;
+refreshAppListInPanel();
+refreshStoreListInPanel();
+}
+document.getElementById('adminPanelModal').style.display = 'flex'; cancelEdit(); cancelStoreEdit();
+}
+function closeAdminPanel() { document.getElementById('adminPanelModal').style.display = 'none'; currentUserRole = null; }
+function saveStoreSettings() {
+if (currentUserRole !== 'owner') return;
+storeSettings.name = document.getElementById('settingsStoreName').value.trim() || 'HDMosul Store';
+storeSettings.logoUrl = document.getElementById('settingsLogoUrl').value.trim() || storeSettings.logoUrl;
+storeSettings.brandName = document.getElementById('settingsBrandName').value.trim() || 'HDMosul';
+storeSettings.footer1 = document.getElementById('settingsFooter1').value.trim() || 'HDMosul • PREMIUM STORE • 2026';
+storeSettings.footer2 = document.getElementById('settingsFooter2').value.trim() || 'جميع الحقوق محفوظة';
+storeSettings.maintenanceMode = document.getElementById('settingsMaintenanceMode').checked;
+saveSettings(); renderAllApps(); renderStoreApps(); alert('✅ تم الحفظ');
+}
+function updateClock() {
+var now = new Date(); var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds(); var ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+document.getElementById('liveClock').innerText = h + ':' + (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s) + ' ' + ampm;
+var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; var d = days[now.getDay()];
+var y = now.getFullYear(), mo = now.getMonth() + 1, da = now.getDate();
+document.getElementById('liveDate').innerText = d + ' ' + y + '-' + (mo < 10 ? '0' + mo : mo) + '-' + (da < 10 ? '0' + da : da);
+}
+function switchTab(evt, tabId) {
+var contents = document.querySelectorAll('.tab-content'); for (var i=0; i<contents.length; i++) contents[i].style.display = 'none';
+var btns = document.querySelectorAll('.tab-btn'); for (var i=0; i<btns.length; i++) btns[i].classList.remove('active');
+document.getElementById(tabId).style.display = 'block'; evt.currentTarget.classList.add('active');
+}
+function openLink(card, url) {
+if (card.dataset.running === "true") return;
+var overlay = card.querySelector('.timer-overlay'); if (!overlay) { window.location.href = url; return; }
+var countSpan = overlay.querySelector('.count-down'); card.dataset.running = "true"; var count = 4; overlay.style.display = 'flex'; countSpan.innerText = count;
+var interval = setInterval(function(){ count--; countSpan.innerText = count; if (count <= 0) { clearInterval(interval); overlay.style.display = 'none'; card.dataset.running = "false"; window.location.href = url; } }, 1000);
+}
+function openDownloaderCode() {
+var codeInput = document.getElementById('downloaderCodeInput');
+var code = codeInput.value.trim();
+if (!code) { alert('الرجاء إدخال كود Downloader'); codeInput.focus(); return; }
+code = code.replace(/[^0-9]/g, '');
+if (!code) { alert('الكود يجب أن يحتوي على أرقام فقط'); return; }
+var downloaderUrl = 'https://aftv.news/' + code;
+window.location.href = downloaderUrl;
+}
+document.addEventListener('DOMContentLoaded', function() {
+var inputField = document.getElementById('downloaderCodeInput');
+if (inputField) {
+inputField.addEventListener('keypress', function(e) {
+if (e.key === 'Enter') { e.preventDefault(); openDownloaderCode(); }
+});
+}
+});
+
+window.setTheme = setTheme;
+window.openLoginModal = openLoginModal; window.closeLoginModal = closeLoginModal; window.checkPassword = checkPassword;
+window.closeAdminPanel = closeAdminPanel; window.saveStoreSettings = saveStoreSettings;
+window.addNewApp = addNewApp; window.saveEdit = saveEdit; window.cancelEdit = cancelEdit; window.switchTab = switchTab; window.exportFullHTML = exportFullHTML;
+window.openDownloaderCode = openDownloaderCode;
+window.saveStoreEdit = saveStoreEdit; window.cancelStoreEdit = cancelStoreEdit; window.addNewStore = addNewStore;
+
+window.onload = function() {
+loadSettings(); loadData(); renderAllApps(); renderStoreApps(); updateClock(); setInterval(updateClock, 1000);
+loadTheme();
+
+// ========== نظام كود التفعيل لمرة واحدة ==========
+var VALID_CODES = ["200927", "202711", "33013"];
+var USED_CODES_KEY = "hdmosul_used_codes";
+var ACTIVATED_KEY = "hdmosul_activated";
+
+function getUsedCodes() {
+  try { return JSON.parse(localStorage.getItem(USED_CODES_KEY)) || []; } catch(e){ return []; }
+}
+function saveUsedCode(code) {
+  var used = getUsedCodes();
+  if (used.indexOf(code) === -1) used.push(code);
+  localStorage.setItem(USED_CODES_KEY, JSON.stringify(used));
+}
+function isActivated() {
+  return localStorage.getItem(ACTIVATED_KEY) === "true";
+}
+function activateStore() {
+  localStorage.setItem(ACTIVATED_KEY, "true");
+}
+
+var splash = document.getElementById('splashScreen');
+
+if (isActivated()) {
+  setTimeout(function() { splash.classList.add('hidden'); }, 6000);
+  return;
+}
+
+setTimeout(function() {
+  splash.classList.add('hidden');
+  showLockScreen();
+}, 6000);
+
+function showLockScreen() {
+  if (document.getElementById('lockScreen')) return;
+  var lock = document.createElement('div');
+  lock.id = 'lockScreen';
+  lock.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%, #0a2a4a 0%, #001a33 60%, #000d1a 100%);color:#fff;padding:20px;text-align:center;overflow-y:auto;';
+  lock.innerHTML = ''
+    + '<div style="max-width:520px;width:100%;">'
+    + '  <img src="https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png" alt="HDMosul" style="width:90px;height:90px;border-radius:50%;border:3px solid #febd11;box-shadow:0 0 30px rgba(254,189,17,0.7);margin-bottom:20px;">'
+    + '  <h2 style="font-family:Cairo,sans-serif;font-weight:900;font-size:1.6rem;margin:0 0 8px;color:#febd11;">🔒 المتجر محمي</h2>'
+    + '  <p style="font-family:Cairo,sans-serif;font-size:1rem;color:#cfe3ff;line-height:1.8;margin:0 0 18px;">للدخول إلى المتجر، الرجاء إدخال كود التفعيل الخاص بك.<br>الكود يُستخدم <b style="color:#febd11;">مرة واحدة فقط</b>.</p>'
+    + '  <div style="background:rgba(255,255,255,0.06);border:1.5px solid #febd11;border-radius:16px;padding:14px 18px;margin-bottom:18px;">'
+    + '    <div style="font-family:Cairo,sans-serif;font-size:0.9rem;color:#febd11;font-weight:800;margin-bottom:6px;">📩 للحصول على كود التفعيل</div>'
+    + '    <div style="font-family:Cairo,sans-serif;font-size:1.05rem;color:#fff;font-weight:700;line-height:1.8;">تواصل معنا عبر تيليكرام على الحساب التالي:</div>'
+    + '    <div style="font-family:Cairo,sans-serif;font-size:1.5rem;font-weight:900;color:#29b6f6;direction:ltr;letter-spacing:1px;margin-top:4px;">@HDMosul</div>'
+    + '  </div>'
+    + '  <input type="text" id="activationCodeInput" placeholder="أدخل كود التفعيل هنا" dir="ltr" style="width:100%;padding:14px 18px;border-radius:12px;border:1.5px solid #febd11;background:rgba(255,255,255,0.08);color:#fff;font-family:Cairo,sans-serif;font-size:1rem;text-align:center;letter-spacing:1px;margin-bottom:12px;outline:none;">'
+    + '  <button id="activateBtn" style="width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#febd11,#00529f);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 6px 18px rgba(254,189,17,0.4);">✅ تفعيل المتجر</button>'
+    + '  <div id="activationMsg" style="font-family:Cairo,sans-serif;font-size:0.95rem;margin-top:14px;min-height:22px;font-weight:700;"></div>'
+    + '  <div style="font-family:Cairo,sans-serif;font-size:0.8rem;color:#8fa3bf;margin-top:22px;">HDMosul Store • 2026</div>'
+    + '</div>';
+  document.body.appendChild(lock);
+
+  var input = document.getElementById('activationCodeInput');
+  var btn = document.getElementById('activateBtn');
+  var msg = document.getElementById('activationMsg');
+
+  function tryActivate() {
+    var code = (input.value || '').trim().toUpperCase();
+    if (!code) {
+      msg.style.color = '#ff6b6b';
+      msg.textContent = '⚠️ الرجاء إدخال كود التفعيل';
+      return;
+    }
+    var used = getUsedCodes();
+    if (used.indexOf(code) !== -1) {
+      msg.style.color = '#ff6b6b';
+      msg.textContent = '❌ هذا الكود تم استخدامه مسبقاً';
+      return;
+    }
+    if (VALID_CODES.indexOf(code) === -1) {
+      msg.style.color = '#ff6b6b';
+      msg.textContent = '❌ كود التفعيل غير صحيح';
+      return;
+    }
+    saveUsedCode(code);
+    activateStore();
+    msg.style.color = '#4ade80';
+    msg.textContent = '✅ تم التفعيل بنجاح! جاري فتح المتجر...';
+    setTimeout(function() {
+      lock.style.transition = 'opacity 0.6s ease';
+      lock.style.opacity = '0';
+      setTimeout(function() { lock.remove(); }, 600);
+    }, 900);
+  }
+
+  btn.onclick = tryActivate;
+  input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); tryActivate(); }
+  });
+  input.focus();
+}
+};
+})();
+</script>
+
+</body></html>
