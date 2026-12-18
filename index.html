@@ -65,7 +65,7 @@ body {
   color: #fff;
   overflow: hidden;
   opacity: 1;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
 }
 #splashScreen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .splash-glow {
@@ -171,7 +171,7 @@ body {
   width: 0%;
   background: linear-gradient(90deg, #febd11, #00529f);
   border-radius: 10px;
-  animation: splashProgress 6s linear forwards;
+  animation: splashProgress 7s linear forwards;
 }
 @keyframes splashProgress { to { width: 100%; } }
 
@@ -1021,99 +1021,11 @@ window.onload = function() {
 loadSettings(); loadData(); renderAllApps(); renderStoreApps(); updateClock(); setInterval(updateClock, 1000);
 loadTheme();
 
-// ========== نظام كود التفعيل لمرة واحدة ==========
-var VALID_CODES = ["200927", "202711", "33013"];
-var USED_CODES_KEY = "hdmosul_used_codes";
-var ACTIVATED_KEY = "hdmosul_activated";
-
-function getUsedCodes() {
-  try { return JSON.parse(localStorage.getItem(USED_CODES_KEY)) || []; } catch(e){ return []; }
-}
-function saveUsedCode(code) {
-  var used = getUsedCodes();
-  if (used.indexOf(code) === -1) used.push(code);
-  localStorage.setItem(USED_CODES_KEY, JSON.stringify(used));
-}
-function isActivated() {
-  return localStorage.getItem(ACTIVATED_KEY) === "true";
-}
-function activateStore() {
-  localStorage.setItem(ACTIVATED_KEY, "true");
-}
-
+// ========== شاشة البداية: 7 ثوانٍ ثم غموض (Fade) ==========
 var splash = document.getElementById('splashScreen');
-
-if (isActivated()) {
-  setTimeout(function() { splash.classList.add('hidden'); }, 6000);
-  return;
-}
-
 setTimeout(function() {
   splash.classList.add('hidden');
-  showLockScreen();
-}, 6000);
-
-function showLockScreen() {
-  if (document.getElementById('lockScreen')) return;
-  var lock = document.createElement('div');
-  lock.id = 'lockScreen';
-  lock.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%, #0a2a4a 0%, #001a33 60%, #000d1a 100%);color:#fff;padding:20px;text-align:center;overflow-y:auto;';
-  lock.innerHTML = ''
-    + '<div style="max-width:520px;width:100%;">'
-    + '  <img src="https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png" alt="HDMosul" style="width:90px;height:90px;border-radius:50%;border:3px solid #febd11;box-shadow:0 0 30px rgba(254,189,17,0.7);margin-bottom:20px;">'
-    + '  <h2 style="font-family:Cairo,sans-serif;font-weight:900;font-size:1.6rem;margin:0 0 8px;color:#febd11;">🔒 المتجر محمي</h2>'
-    + '  <p style="font-family:Cairo,sans-serif;font-size:1rem;color:#cfe3ff;line-height:1.8;margin:0 0 18px;">للدخول إلى المتجر، الرجاء إدخال كود التفعيل الخاص بك.<br>الكود يُستخدم <b style="color:#febd11;">مرة واحدة فقط</b>.</p>'
-    + '  <div style="background:rgba(255,255,255,0.06);border:1.5px solid #febd11;border-radius:16px;padding:14px 18px;margin-bottom:18px;">'
-    + '    <div style="font-family:Cairo,sans-serif;font-size:0.9rem;color:#febd11;font-weight:800;margin-bottom:6px;">📩 للحصول على كود التفعيل</div>'
-    + '    <div style="font-family:Cairo,sans-serif;font-size:1.05rem;color:#fff;font-weight:700;line-height:1.8;">تواصل معنا عبر تيليكرام على الحساب التالي:</div>'
-    + '    <div style="font-family:Cairo,sans-serif;font-size:1.5rem;font-weight:900;color:#29b6f6;direction:ltr;letter-spacing:1px;margin-top:4px;">@HDMosul</div>'
-    + '  </div>'
-    + '  <input type="text" id="activationCodeInput" placeholder="أدخل كود التفعيل هنا" dir="ltr" style="width:100%;padding:14px 18px;border-radius:12px;border:1.5px solid #febd11;background:rgba(255,255,255,0.08);color:#fff;font-family:Cairo,sans-serif;font-size:1rem;text-align:center;letter-spacing:1px;margin-bottom:12px;outline:none;">'
-    + '  <button id="activateBtn" style="width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#febd11,#00529f);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 6px 18px rgba(254,189,17,0.4);">✅ تفعيل المتجر</button>'
-    + '  <div id="activationMsg" style="font-family:Cairo,sans-serif;font-size:0.95rem;margin-top:14px;min-height:22px;font-weight:700;"></div>'
-    + '  <div style="font-family:Cairo,sans-serif;font-size:0.8rem;color:#8fa3bf;margin-top:22px;">HDMosul Store • 2026</div>'
-    + '</div>';
-  document.body.appendChild(lock);
-
-  var input = document.getElementById('activationCodeInput');
-  var btn = document.getElementById('activateBtn');
-  var msg = document.getElementById('activationMsg');
-
-  function tryActivate() {
-    var code = (input.value || '').trim().toUpperCase();
-    if (!code) {
-      msg.style.color = '#ff6b6b';
-      msg.textContent = '⚠️ الرجاء إدخال كود التفعيل';
-      return;
-    }
-    var used = getUsedCodes();
-    if (used.indexOf(code) !== -1) {
-      msg.style.color = '#ff6b6b';
-      msg.textContent = '❌ هذا الكود تم استخدامه مسبقاً';
-      return;
-    }
-    if (VALID_CODES.indexOf(code) === -1) {
-      msg.style.color = '#ff6b6b';
-      msg.textContent = '❌ كود التفعيل غير صحيح';
-      return;
-    }
-    saveUsedCode(code);
-    activateStore();
-    msg.style.color = '#4ade80';
-    msg.textContent = '✅ تم التفعيل بنجاح! جاري فتح المتجر...';
-    setTimeout(function() {
-      lock.style.transition = 'opacity 0.6s ease';
-      lock.style.opacity = '0';
-      setTimeout(function() { lock.remove(); }, 600);
-    }, 900);
-  }
-
-  btn.onclick = tryActivate;
-  input.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') { e.preventDefault(); tryActivate(); }
-  });
-  input.focus();
-}
+}, 7000);
 };
 })();
 </script>
