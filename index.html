@@ -171,7 +171,7 @@ body {
   width: 0%;
   background: linear-gradient(90deg, #febd11, #00529f);
   border-radius: 10px;
-  animation: splashProgress 7s linear forwards;
+  animation: splashProgress 8s linear forwards;
 }
 @keyframes splashProgress { to { width: 100%; } }
 
@@ -452,6 +452,7 @@ header::after {
   font-size: 4.5rem; font-weight: 900; color: var(--secondary-color);
   text-shadow: 0 0 30px var(--secondary-color);
   animation: countPulse 1s ease-in-out infinite;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 @keyframes countPulse {
   0%, 100% { transform: scale(1); }
@@ -532,7 +533,7 @@ button:hover { transform: translateY(-2px); filter: brightness(1.15); }
 </style>
 </head>
 
-<body data-theme="light">
+<body data-theme="dark">
 
 <!-- شاشة البداية -->
 <div id="splashScreen">
@@ -544,7 +545,7 @@ button:hover { transform: translateY(-2px); filter: brightness(1.15); }
     <i class="fab fa-telegram-plane"></i>
     <div>
       <span class="tg-label">للتواصل عبر تيليكرام</span>
-      <span>@HDMosul</span>
+      <span>لا تنسونا من الدعاء 🙏</span>
     </div>
   </div>
   <div class="splash-progress">
@@ -763,7 +764,7 @@ function setTheme(themeName) {
     localStorage.setItem('hdmosul_theme', themeName);
 }
 function loadTheme() {
-    var saved = localStorage.getItem('hdmosul_theme') || 'light';
+    var saved = localStorage.getItem('hdmosul_theme') || 'dark';
     setTheme(saved);
 }
 
@@ -989,8 +990,17 @@ document.getElementById(tabId).style.display = 'block'; evt.currentTarget.classL
 function openLink(card, url) {
 if (card.dataset.running === "true") return;
 var overlay = card.querySelector('.timer-overlay'); if (!overlay) { window.location.href = url; return; }
-var countSpan = overlay.querySelector('.count-down'); card.dataset.running = "true"; var count = 4; overlay.style.display = 'flex'; countSpan.innerText = count;
-var interval = setInterval(function(){ count--; countSpan.innerText = count; if (count <= 0) { clearInterval(interval); overlay.style.display = 'none'; card.dataset.running = "false"; window.location.href = url; } }, 1000);
+var countSpan = overlay.querySelector('.count-down'); card.dataset.running = "true"; var count = 4; overlay.style.display = 'flex';
+var colors = ['#00e5ff', '#ff2d78', '#ffd700', '#00ff88'];
+var colorIndex = 0;
+function updateCount() {
+  countSpan.innerText = count;
+  countSpan.style.color = colors[colorIndex % colors.length];
+  countSpan.style.textShadow = '0 0 30px ' + colors[colorIndex % colors.length];
+  colorIndex++;
+}
+updateCount();
+var interval = setInterval(function(){ count--; if (count <= 0) { clearInterval(interval); overlay.style.display = 'none'; card.dataset.running = "false"; window.location.href = url; } else { updateCount(); } }, 1000);
 }
 function openDownloaderCode() {
 var codeInput = document.getElementById('downloaderCodeInput');
@@ -1021,11 +1031,11 @@ window.onload = function() {
 loadSettings(); loadData(); renderAllApps(); renderStoreApps(); updateClock(); setInterval(updateClock, 1000);
 loadTheme();
 
-// ========== شاشة البداية: 7 ثوانٍ ثم غموض (Fade) ==========
+// ========== شاشة البداية: 8 ثوانٍ ثم غموض (Fade) ==========
 var splash = document.getElementById('splashScreen');
 setTimeout(function() {
   splash.classList.add('hidden');
-}, 7000);
+}, 8000);
 };
 })();
 </script>
